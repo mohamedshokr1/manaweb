@@ -1,0 +1,215 @@
+import { DATA } from "./data.js";
+import { ASSETS } from "./assets.js";
+
+const GOVS = DATA.governorates;
+const STORE = DATA.pharmacies || {};
+const SHARKIA_URL = "http://www.sharkia.gov.eg/services/Health_services/pharmacy.aspx";
+
+const JSON_HEADERS = {
+  "content-type": "application/json; charset=utf-8",
+  "cache-control": "no-store",
+};
+
+function json(body, status) {
+  return new Response(JSON.stringify(body), { status: status || 200, headers: JSON_HEADERS });
+}
+
+function norm(s) {
+  return String(s || "")
+    .toLowerCase()
+    .replace(/[\u064B-\u0652\u0640\u0670]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function haversine(lat1, lon1, lat2, lon2) {
+  const R = 6371000;
+  const toRad = (d) => (d * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  return Math.round(2 * R * Math.asin(Math.sqrt(a)));
+}
+
+function stripTags(s) {
+  return String(s || "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function parseSharkia(html) {
+  const rows = html.match(/<tr[\s\S]*?<\/tr>/gi) || [];
+  const out = [];
+  for (const row of rows) {
+    const cells = [];
+    const re = /<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi;
+    let m;
+    while ((m = re.exec(row))) cells.push(stripTags(m[1]));
+    if (cells.length < 4) continue;
+    if (!/^\d+$/.test(cells[0])) continue;
+    const name = cells[1];
+    const area = cells[2];
+    const address = cells[3];
+    const phone = (cells[4] || "").replace(/[^\d+]/g, "");
+    if (!name || !area) continue;
+    out.push({ name: name, area: area, address: address, phone: phone });
+  }
+  return out;
+}
+
+async function liveSharkia() {
+  try {
+    const cache = caches.default;
+    const key = new Request("https://manaweb.internal/live-sharkia-v2");
+    const hit = await cache.match(key);
+    if (hit) return await hit.json();
+
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 7000);
+    const res = await fetch(SHARKIA_URL, {
+      signal: ctrl.signal,
+      headers: { "user-agent": "Mozilla/5.0 (compatible; manaweb/1.0)", accept: "text/html" },
+      cf: { cacheTtl: 900, cacheEverything: true },
+    });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const html = await res.text();
+    const parsed = parseSharkia(html);
+    if (parsed.length < 5) return null;
+
+    const result = { rows: parsed, fetched_at: new Date().toISOString() };
+    const put = new Response(JSON.stringify(result), {
+      headers: { "content-type": "application/json", "cache-control": "max-age=1800" },
+    });
+    await cache.put(key, put);
+    return result;
+  } catch (e) {
+    return null;
+  }
+}
+
+function govMeta(g) {
+  return {
+    id: g.id,
+    name: g.name,
+    kind: g.kind,
+    count: g.count,
+    source_label: g.source_label,
+    source_url: g.source_url,
+    checked_at: g.checked_at,
+    note: g.note,
+  };
+}
+
+function dutyItems(gov, live) {
+  const base = STORE[gov.id] || [];
+  if (!live || gov.id !== "sharkia") return base;
+
+  const byName = new Map();
+  for (const it of base) {
+    byName.set(norm(it.name.replace(/^صيدلية\s+/, "")), it);
+  }
+  return live.rows.map((r, i) => {
+    const known = byName.get(norm(r.name));
+    return {
+      id: "live-" + i,
+      name: /^صيدلية/.test(r.name) ? r.name : "صيدلية " + r.name,
+      area: r.area,
+      address: r.address,
+      phone: r.phone || (known && known.phone) || "",
+      lat: known ? known.lat : null,
+      lng: known ? known.lng : null,
+      geo: known ? known.geo : "none",
+    };
+  });
+}
+
+async function handleDuty(url) {
+  const id = url.searchParams.get("gov");
+  const gov = GOVS.find((g) => g.id === id);
+  if (!gov) return json({ error: "unknown governorate" }, 400);
+
+  const lat = parseFloat(url.searchParams.get("lat"));
+  const lng = parseFloat(url.searchParams.get("lng"));
+  const hasLoc = isFinite(lat) && isFinite(lng);
+  const n = Math.min(Math.max(parseInt(url.searchParams.get("n") || "40", 10) || 40, 1), 120);
+  const q = norm(url.searchParams.get("q") || "");
+
+  let live = null;
+  if (gov.id === "sharkia") live = await liveSharkia();
+
+  let items = dutyItems(gov, live);
+
+  if (q) {
+    items = items.filter((it) => {
+      const hay = norm([it.name, it.area, it.address].join(" "));
+      return hay.indexOf(q) !== -1;
+    });
+  }
+
+  if (hasLoc) {
+    items = items
+      .map((it) => (it.lat != null && it.lng != null ? { ...it, dist: haversine(lat, lng, it.lat, it.lng) } : { ...it, dist: null }))
+      .sort((a, b) => (a.dist == null ? 1 : b.dist == null ? -1 : a.dist - b.dist));
+  } else if (gov.kind !== "duty") {
+    items = items.slice().sort((a, b) => a.name.localeCompare(b.name, "ar"));
+  }
+
+  const total = items.length;
+  const meta = govMeta(gov);
+  meta.total = total;
+  meta.live = !!(live && gov.id === "sharkia");
+  if (meta.live) meta.fetched_at = live.fetched_at;
+  if (!hasLoc) meta.no_location = true;
+
+  return json({ items: items.slice(0, n), meta: meta });
+}
+
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    const path = url.pathname;
+
+    if (path === "/api/health") {
+      const total = GOVS.reduce((s, g) => s + g.count, 0);
+      return json({ ok: true, governorates: GOVS.length, pharmacies: total, generated_at: DATA.generated_at });
+    }
+
+    if (path === "/api/govs") {
+      return json({ governorates: GOVS.map(govMeta), generated_at: DATA.generated_at });
+    }
+
+    if (path === "/api/duty") {
+      return handleDuty(url);
+    }
+
+    let key = path;
+    if (key === "/" || key === "") key = "/index.html";
+    if (key === "/app" || key === "/app/") key = "/app.html";
+
+    const asset = ASSETS[key];
+    if (!asset) return new Response("Not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
+
+    const isHtml = asset.type.indexOf("text/html") === 0;
+    return new Response(asset.body, {
+      headers: {
+        "content-type": asset.type,
+        "cache-control": "no-cache",
+        "x-content-type-options": "nosniff",
+      },
+    });
+  },
+};
