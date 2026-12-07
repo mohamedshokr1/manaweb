@@ -216,7 +216,7 @@ footer.site a:hover { color: var(--text); }
 /* ---------- tool ---------- */
 .tool { padding: 28px 0 80px; }
 
-.controls { display: grid; gap: 12px; }
+.controls { display: grid; gap: 12px; margin-top: 20px; }
 .field { position: relative; }
 .field label {
   display: block;
@@ -288,12 +288,28 @@ input[type="search"]::placeholder { color: var(--text-faint); }
 }
 .note strong { color: var(--text); font-weight: 500; }
 
+.coverage {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+.coverage a { color: var(--text-muted); border-bottom: 1px solid var(--line); }
+.coverage .cov-sub { color: var(--text-faint); margin-top: 4px; }
+.coverage .cov-sub.ok { color: var(--accent); }
+
+.caveat { margin-top: 16px; font-size: 12.5px; color: var(--text-faint); line-height: 1.7; }
+
 .list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
 
 .row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "name dist" "meta meta" "phone phone" "acts acts";
+  grid-template-areas: "name dist" "meta meta" "phone phone" "src src" "acts acts";
   gap: 6px 12px;
   padding: 14px 16px;
   background: var(--surface);
@@ -335,6 +351,8 @@ input[type="search"]::placeholder { color: var(--text-faint); }
   white-space: nowrap;
 }
 .row .meta .sep { opacity: 0.45; padding: 0 3px; }
+.row .srcline { grid-area: src; font-size: 11.5px; line-height: 1.6; color: var(--text-faint); }
+.row .srcline.official { color: var(--text-muted); }
 .row .dist {
   grid-area: dist;
   text-align: end;
@@ -393,10 +411,12 @@ input[type="search"]::placeholder { color: var(--text-faint); }
 @media (min-width: 760px) {
   .hero { padding: 96px 0 72px; }
   .steps { grid-template-columns: repeat(3, 1fr); }
-  .row { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "name dist acts" "meta meta acts" "phone phone acts"; align-items: center; }
+  .row { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "name dist acts" "meta meta acts" "phone phone acts" "src src acts"; align-items: center; }
   .row .acts { margin-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+[hidden] { display: none !important; }

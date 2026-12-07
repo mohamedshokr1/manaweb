@@ -101,7 +101,20 @@ async function liveSharkia() {
   }
 }
 
+// A governorate only has a real roster when it publishes a duty table with a
+// date and a place. An undated night-pharmacy list or a general directory is
+// not a roster: it never proves a pharmacy is on duty tonight.
+function rosterInfo(g) {
+  if (g.roster === "dated" && g.roster_date) {
+    const today = new Date().toISOString().slice(0, 10);
+    return { roster: "dated", tonight: String(g.roster_date).slice(0, 10) === today };
+  }
+  if (g.kind === "duty") return { roster: "undated", tonight: false };
+  return { roster: "none", tonight: false };
+}
+
 function govMeta(g) {
+  const r = rosterInfo(g);
   return {
     id: g.id,
     name: g.name,
@@ -111,6 +124,9 @@ function govMeta(g) {
     source_url: g.source_url,
     checked_at: g.checked_at,
     note: g.note,
+    roster: r.roster,
+    tonight: r.tonight,
+    coverage: "partial",
   };
 }
 
@@ -120,8 +136,18 @@ function isValidPhone(p) {
 }
 
 function dutyItems(gov, live) {
+  const src = gov.kind === "duty" ? "official" : "directory";
   const items = live && gov.id === "sharkia" ? liveItems(gov, live) : (STORE[gov.id] || []);
-  return items.map((it) => (it.phone && !isValidPhone(it.phone) ? { ...it, phone_unverified: true } : it));
+  return items.map((it) => {
+    const out = { ...it, src: src };
+    if (out.phone && !isValidPhone(out.phone)) out.phone_unverified = true;
+    return out;
+  });
+}
+
+// Rows backed by an official duty table always come before directory rows.
+function srcRank(it) {
+  return it.src === "official" ? 0 : 1;
 }
 
 function liveItems(gov, live) {
@@ -171,9 +197,9 @@ async function handleDuty(url) {
   if (hasLoc) {
     items = items
       .map((it) => (it.lat != null && it.lng != null ? { ...it, dist: haversine(lat, lng, it.lat, it.lng) } : { ...it, dist: null }))
-      .sort((a, b) => (a.dist == null ? 1 : b.dist == null ? -1 : a.dist - b.dist));
+      .sort((a, b) => srcRank(a) - srcRank(b) || (a.dist == null ? 1 : b.dist == null ? -1 : a.dist - b.dist));
   } else if (gov.kind !== "duty") {
-    items = items.slice().sort((a, b) => a.name.localeCompare(b.name, "ar"));
+    items = items.slice().sort((a, b) => srcRank(a) - srcRank(b) || a.name.localeCompare(b.name, "ar"));
   }
 
   const total = items.length;

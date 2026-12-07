@@ -1,7 +1,7 @@
 (function () {
   var state = { govs: [], gov: null, items: [], meta: null, loc: null, q: "" };
   var $ = function (id) { return document.getElementById(id); };
-  var listEl = $("list"), emptyEl = $("empty"), noteEl = $("note"), srcEl = $("src");
+  var listEl = $("list"), emptyEl = $("empty"), noteEl = $("note"), srcEl = $("src"), coverEl = $("coverage");
 
   function arDate(d) {
     try {
@@ -33,24 +33,40 @@
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
   }
 
-  function renderNote() {
-    var m = state.meta;
-    if (!m) { noteEl.hidden = true; return; }
-    var html = "";
-    if (m.kind === "duty") {
-      html = "<div>" + m.note + (m.live ? " القائمة دي متقروءة من المصدر دلوقتي." : "") + "</div>";
-    } else {
-      html = "<div><strong>مش قائمة مناوبة.</strong> " + m.note + "</div>";
+  // What a row's source actually proves. Only a dated official roster can say
+  // "on duty tonight"; everything else is a list to call through.
+  function srcLabel(it) {
+    if (it.src === "official") {
+      return state.meta && state.meta.tonight ? "مناوبة الليلة" : "قائمة رسمية — مش مجدولة لليلة";
     }
-    noteEl.innerHTML = html;
-    noteEl.hidden = false;
+    return "من الدليل — مش متأكد إنها مناوبة الليلة";
+  }
+
+  function renderCoverage() {
+    var m = state.meta;
+    if (!m) { coverEl.innerHTML = ""; return; }
+    var html = '<div class="cov-line">التغطية جزئية — ' + m.name +
+      '. المصدر: <a href="' + m.source_url + '" target="_blank" rel="noopener">' + m.source_label +
+      "</a> · آخر تحديث: " + m.checked_at + "</div>";
+    if (m.tonight) {
+      html += '<div class="cov-sub ok">فيه جدول رسمي بتاريخ الليلة (' + m.roster_date + ").</div>";
+    } else {
+      html += '<div class="cov-sub">مفيش جدول مناوبة رسمي بتاريخ الليلة — اتصل قبل ما تروح.</div>';
+    }
+    coverEl.innerHTML = html;
+  }
+
+  function renderNote() {
+    noteEl.hidden = true;
   }
 
   function render() {
     var items = state.items;
     listEl.innerHTML = "";
     $("count").textContent = (state.meta ? state.meta.total : items.length).toLocaleString("en-US");
-    $("countLabel").textContent = state.meta && state.meta.kind === "duty" ? "صيدلية ليلية" : "صيدلية في الدليل";
+    $("countLabel").textContent = state.meta && state.meta.kind === "duty" ? "صيدلية في القائمة الرسمية" : "صيدلية في الدليل";
+    if (state.meta) $("updated").textContent = state.meta.checked_at;
+    renderCoverage();
     renderNote();
 
     if (!items.length) { emptyEl.hidden = false; return; }
@@ -99,6 +115,10 @@
         dist.hidden = true;
       }
 
+      var src = document.createElement("div");
+      src.className = "srcline" + (it.src === "official" ? " official" : "");
+      src.textContent = srcLabel(it);
+
       var acts = document.createElement("div");
       acts.className = "acts";
       if (it.phone && !it.phone_unverified) {
@@ -119,6 +139,7 @@
       li.appendChild(main);
       li.appendChild(meta);
       li.appendChild(phoneEl);
+      li.appendChild(src);
       li.appendChild(dist);
       li.appendChild(acts);
       frag.appendChild(li);
@@ -157,7 +178,6 @@
   }
 
   function init() {
-    $("today").textContent = arDate(new Date());
     fetch("/api/govs")
       .then(function (r) { return r.json(); })
       .then(function (d) {
@@ -186,9 +206,13 @@
         var q0 = params.get("q");
         if (q0) { state.q = q0; $("q").value = q0; }
         sel.value = state.gov;
+        state.meta = state.govs.filter(function (g) { return g.id === state.gov; })[0] || null;
+        renderCoverage();
         sel.addEventListener("change", function () {
           state.gov = sel.value;
           try { localStorage.setItem("manaweb.gov", state.gov); } catch (e) {}
+          state.meta = state.govs.filter(function (g) { return g.id === state.gov; })[0] || null;
+          renderCoverage();
           load();
         });
         load();

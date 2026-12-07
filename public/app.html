@@ -6,7 +6,7 @@
 <title>مناوب — الأداة</title>
 <meta name="theme-color" content="#070a09">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles.css?v=3">
+<link rel="stylesheet" href="/styles.css?v=4">
 </head>
 <body>
 <header class="topbar">
@@ -23,6 +23,8 @@
 
 <main class="tool">
   <div class="wrap">
+    <div class="coverage" id="coverage"></div>
+
     <div class="controls">
       <div class="field">
         <label for="gov">المحافظة</label>
@@ -38,7 +40,7 @@
 
     <div class="status">
       <div class="count"><div class="n" id="count">—</div><div class="k" id="countLabel">صيدلية</div></div>
-      <div class="date">الليلة · <b id="today">—</b></div>
+      <div class="date">آخر تحديث · <b id="updated">—</b></div>
     </div>
 
     <div class="note" id="note" hidden></div>
@@ -54,6 +56,6 @@
   </div>
 </main>
 
-<script src="/app.js?v=3" defer></script>
+<script src="/app.js?v=4" defer></script>
 </body>
 </html>

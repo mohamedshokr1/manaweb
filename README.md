@@ -2,7 +2,7 @@
 
 # مناوب · Manaweb
 
-A night-pharmacy finder for Egypt. Pick your governorate, see the pharmacies that are listed as on duty or open at night, sorted by distance, and call or open the map in one tap.
+A night-pharmacy finder for Egypt. Pick your governorate, see the pharmacies listed as night pharmacies, sorted by distance, and call or open the map in one tap. Every row says what its source proves.
 
 **Live:** https://manaweb.fkdc60.workers.dev
 
@@ -16,7 +16,7 @@ Every governorate in Egypt publishes its pharmacy duty schedule its own way: an 
 
 ### What this does
 
-- Pick a governorate (or share your location) and get a list of pharmacies for tonight.
+- Pick a governorate (or share your location) and get a list of pharmacies to call, nearest first.
 - Each row shows the name, area, address, phone, and distance, with **call** and **map** actions.
 - Arabic interface, right-to-left, built mobile-first. The numbers are the interface: distance and count are the largest elements on the screen.
 
@@ -29,7 +29,13 @@ Coverage is partial, and the app says so on every screen.
 | الشرقية (Sharqia) | 9 | Official night-pharmacy list, fetched live and cached for 30 minutes | [sharkia.gov.eg](http://www.sharkia.gov.eg/services/Health_services/pharmacy.aspx) |
 | القاهرة والجيزة (Cairo & Giza) | 3,002 | Public pharmacy directory, **not** a duty list | [public snapshot](https://huggingface.co/spaces/mohamedahenedy/cairo-pharmacies) |
 
-Nothing here is invented. If a governorate has no verified list, it is not in the app, and the landing page says how to get the official answer instead. The Cairo/Giza entries are labeled as a directory, not as duty pharmacies, and the interface tells the user to call before going.
+Nothing here is invented. If a governorate has no verified list, it is not in the app, and the landing page says how to get the official answer instead.
+
+**A correct phone number is not a duty roster.** Only a governorate that publishes a duty table with a date and a place can say a pharmacy is on duty tonight. Neither source wired up right now does that, so no row claims it:
+
+- Sharqia rows read «قائمة رسمية — مش مجدولة لليلة»: an official night-pharmacy list, not a dated roster.
+- Cairo/Giza rows read «من الدليل — مش متأكد إنها مناوبة الليلة»: a general directory.
+- The page opens with one line naming the source, its last-update date, and that coverage is partial, and says to call before going. Rows backed by an official duty table would sort above directory rows; today no source qualifies.
 
 ### Screenshots
 
@@ -82,7 +88,7 @@ MIT.
 
 ### التطبيق بيعمل إيه
 
-- تختار محافظتك (أو تدينا موقعك) وتشوف صيدليات الليلة.
+- تختار محافظتك (أو تدينا موقعك) وتشوف صيدليات تتصل بيها، الأقرب الأول.
 - كل صيدلية: الاسم، المنطقة، العنوان، التليفون، والمسافة، ومعاهم زرارين: **اتصال** و**الخريطة**.
 - الواجهة عربي RTL، متصممة للموبايل الأول. الرقم هو البطل: المسافة والعدد أكبر حاجة على الشاشة.
 
@@ -95,7 +101,13 @@ MIT.
 | الشرقية | ٩ | قائمة الصيدليات الليلية الرسمية، بتتقرأ من المصدر مباشرة وبتتخزن نص ساعة | [sharkia.gov.eg](http://www.sharkia.gov.eg/services/Health_services/pharmacy.aspx) |
 | القاهرة والجيزة | ٣٠٠٢ | دليل صيدليات عام، **مش** قائمة مناوبة | [لقطة عامة](https://huggingface.co/spaces/mohamedahenedy/cairo-pharmacies) |
 
-مفيش أي بيانات مخترعة. المحافظة اللي ملهاش قائمة متأكدين منها مش موجودة في التطبيق، والصفحة الرئيسية بتقول إزاي تجيب الإجابة الرسمية. وبيانات القاهرة والجيزة متسمّاة دليل مش مناوبة، والواجهة بتنصح بالاتصال قبل النزول.
+مفيش أي بيانات مخترعة. المحافظة اللي ملهاش قائمة متأكدين منها مش موجودة في التطبيق، والصفحة الرئيسية بتقول إزاي تجيب الإجابة الرسمية.
+
+**رقم مظبوط مش معناه إن الصيدلية مناوبة الليلة.** الجدول الرسمي بس هو اللي بيقول كده، ولازم يكون بتاريخ ومكان. مفيش مصدر من اللي واصلينه دلوقتي بيغطي الليلة، فمفيش صيدلية بتظهر بادعاء إنها مناوبة:
+
+- الشرقية: «قائمة رسمية — مش مجدولة لليلة».
+- القاهرة والجيزة: «من الدليل — مش متأكد إنها مناوبة الليلة».
+- أعلى الصفحة سطر واحد فيه المصدر وتاريخه وإن التغطية جزئية، ومعاه «اتصل قبل ما تروح».
 
 ### إزاي شغال
 

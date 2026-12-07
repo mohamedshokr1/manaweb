@@ -7,7 +7,7 @@
 <meta name="description" content="مناوب بيجمع صيدليات المناوبة والليل في محافظة واحدة: الاسم، العنوان، الرقم، والمسافة.">
 <meta name="theme-color" content="#070a09">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles.css?v=3">
+<link rel="stylesheet" href="/styles.css?v=4">
 </head>
 <body>
 <header class="topbar">
@@ -26,11 +26,12 @@
   <section class="hero">
     <div class="wrap">
       <h1>دوا بالليل؟</h1>
-      <p class="lead">صيدليات الليل في محافظتك في مكان واحد. الاسم، العنوان، الرقم، والمسافة. من غير لف على صيدليات مقفولة.</p>
+      <p class="lead">صيدليات الليل في محافظتك في مكان واحد: الاسم، العنوان، الرقم، والمسافة. ومع كل صيدلية مصدرها وتاريخه.</p>
       <div class="actions">
         <a class="btn" href="/app">دوّر على صيدلية</a>
         <a class="btn ghost" href="#coverage">مصادر البيانات</a>
       </div>
+      <p class="caveat">التغطية جزئية، ومفيش جدول مناوبة رسمي بتاريخ الليلة. اتصل قبل ما تروح.</p>
       <div class="stats">
         <div class="stat"><div class="n" data-stat="govs">—</div><div class="k">محافظات مغطاة</div></div>
         <div class="stat"><div class="n" data-stat="pharmacies">—</div><div class="k">صيدلية مسجلة</div></div>
@@ -52,7 +53,7 @@
       <h2>إزاي بيشتغل</h2>
       <div class="steps">
         <div class="step"><span class="idx">١</span><div><div class="t">اختار محافظتك</div><div class="d">أو سيبنا نستخدم موقعك نحسب الأقرب.</div></div></div>
-        <div class="step"><span class="idx">٢</span><div><div class="t">شوف اللي مناوب</div><div class="d">الاسم، العنوان، الرقم، والمسافة.</div></div></div>
+        <div class="step"><span class="idx">٢</span><div><div class="t">شوف الأقرب ليك</div><div class="d">الاسم، العنوان، الرقم، والمسافة، ومصدر كل صيدلية.</div></div></div>
         <div class="step"><span class="idx">٣</span><div><div class="t">اتصل أو افتح الخريطة</div><div class="d">زرار واحد لكل حاجة.</div></div></div>
       </div>
     </div>
@@ -61,9 +62,9 @@
   <section class="block" id="coverage">
     <div class="wrap">
       <h2>التغطية</h2>
-      <p>التغطية لسه جزئية. بنعرض بس اللي متأكدين منه، ومع كل محافظة مصدرها وتاريخ آخر تحديث.</p>
+      <p>التغطية جزئية. بنعرض بس اللي عارفين مصدره، ومع كل محافظة مصدرها وتاريخ آخر تحديث. مفيش محافظة عندنا ليها جدول مناوبة رسمي بتاريخ الليلة، فالأرقام دي للاتصال قبل ما تنزل.</p>
       <div class="gov-list" id="govList">
-        <div class="gov-row"><div><div class="name">الشرقية</div><div class="meta">قائمة الصيدليات الليلية الرسمية</div></div><span class="badge official">رسمي</span></div>
+        <div class="gov-row"><div><div class="name">الشرقية</div><div class="meta">قائمة رسمية للصيدليات الليلية — مش مجدولة بتاريخ</div></div><span class="badge official">رسمي</span></div>
         <div class="gov-row"><div><div class="name">القاهرة والجيزة</div><div class="meta">دليل أرقام وعناوين — مش مناوبة مؤكدة</div></div><span class="badge directory">دليل</span></div>
       </div>
       <p style="margin-top:16px;font-size:13px;color:var(--text-faint)">المناوبات اليومية بتتغير، والقوائم الرسمية بتتنشر على صفحات مديريات الشؤون الصحية. لو محافظتك مش موجودة، دي أسرع طريقة: اتصل بالمديرية واسأل عن مناوبات الليلة.</p>
