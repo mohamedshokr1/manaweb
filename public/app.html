@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مناوب — الأداة</title>
+<meta name="theme-color" content="#070a09">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css?v=3">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M10 1.6a8.4 8.4 0 1 0 8.4 8.4A6.2 6.2 0 0 1 10 1.6Z" fill="#35d08a"/>
+      </svg>
+      مناوب
+    </a>
+    <button class="plain" id="geoBtn" type="button">استخدم موقعي</button>
+  </div>
+</header>
+
+<main class="tool">
+  <div class="wrap">
+    <div class="controls">
+      <div class="field">
+        <label for="gov">المحافظة</label>
+        <div class="select-wrap">
+          <select id="gov"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="q">بحث</label>
+        <input id="q" type="search" placeholder="اسم الصيدلية أو المنطقة" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="status">
+      <div class="count"><div class="n" id="count">—</div><div class="k" id="countLabel">صيدلية</div></div>
+      <div class="date">الليلة · <b id="today">—</b></div>
+    </div>
+
+    <div class="note" id="note" hidden></div>
+
+    <ul class="list" id="list">
+      <li class="skeleton"></li>
+      <li class="skeleton"></li>
+      <li class="skeleton"></li>
+    </ul>
+    <div class="empty" id="empty" hidden>مفيش نتايج. جرّب اسم تاني أو غيّر المحافظة.</div>
+
+    <div class="tool-footer" id="src"></div>
+  </div>
+</main>
+
+<script src="/app.js?v=3" defer></script>
+</body>
+</html>

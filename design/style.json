@@ -1,0 +1,81 @@
+{
+  "name": "manaweb-night",
+  "version": 1,
+  "derived_from": [
+    "design/refs/linear-mobile.png",
+    "design/refs/linear-desktop.png",
+    "design/refs/wise-mobile.png",
+    "design/refs/wise-desktop.png",
+    "design/refs/stripe-mobile.png",
+    "design/refs/stripe-desktop.png",
+    "design/refs/frontendmentor-mobile.png",
+    "design/refs/frontendmentor-desktop.png"
+  ],
+  "intent": "Dark, quiet, confident. One accent. Big numbers carry the screen. Text is short and never decorative.",
+  "theme": "dark",
+  "color": {
+    "canvas": "#070A09",
+    "canvas_glow": "radial-gradient(120% 80% at 50% -10%, rgba(53,208,138,0.10), rgba(7,10,9,0) 60%)",
+    "surface": "#0D1211",
+    "surface_raised": "#121917",
+    "line": "rgba(255,255,255,0.08)",
+    "line_strong": "rgba(255,255,255,0.16)",
+    "text": "#EDF3F0",
+    "text_muted": "#93A29C",
+    "text_faint": "#63726C",
+    "accent": "#35D08A",
+    "accent_ink": "#04160E",
+    "accent_soft": "rgba(53,208,138,0.12)",
+    "warn": "#F0B35B",
+    "warn_soft": "rgba(240,179,91,0.12)"
+  },
+  "type": {
+    "family_ar": "'IBM Plex Sans Arabic', system-ui, 'Segoe UI', Tahoma, sans-serif",
+    "family_numeric": "inherit",
+    "numeric_feature": "tabular-nums",
+    "weights": { "regular": 400, "medium": 500, "semibold": 600, "bold": 700 },
+    "scale": {
+      "display": { "size": "clamp(38px, 10vw, 60px)", "line": 1.08, "weight": 700 },
+      "title": { "size": "clamp(24px, 6vw, 32px)", "line": 1.2, "weight": 700 },
+      "lead": { "size": "17px", "line": 1.75, "weight": 400 },
+      "body": { "size": "15px", "line": 1.7, "weight": 400 },
+      "small": { "size": "13px", "line": 1.6, "weight": 400 },
+      "micro": { "size": "11.5px", "line": 1.5, "weight": 500 },
+      "number": { "size": "clamp(34px, 9vw, 46px)", "line": 1, "weight": 700 }
+    },
+    "tracking": { "display": "-0.01em", "body": "0", "micro": "0.02em" }
+  },
+  "space": { "unit": 4, "steps": [4, 8, 12, 16, 20, 24, 32, 40, 56, 72] },
+  "radius": { "xs": 8, "sm": 10, "md": 14, "lg": 18, "pill": 999 },
+  "border": { "hairline": "1px solid rgba(255,255,255,0.08)", "focus": "1px solid rgba(53,208,138,0.55)" },
+  "shadow": {
+    "none": "none",
+    "raised": "0 1px 0 rgba(255,255,255,0.04) inset",
+    "accent_glow": "0 0 60px rgba(53,208,138,0.18)"
+  },
+  "layout": { "content_width": "min(100% - 32px, 720px)", "section_gap": "72px", "row_gap": "12px" },
+  "component": {
+    "topbar": { "height": 60, "sticky": true, "background": "rgba(7,10,9,0.82)", "blur": "12px", "border_bottom": "1px solid rgba(255,255,255,0.06)" },
+    "button_primary": { "height": 50, "radius": "pill", "background": "accent", "color": "accent_ink", "weight": 600, "padding_x": 24, "hover": "brightness(1.06)" },
+    "button_ghost": { "height": 42, "radius": "pill", "background": "transparent", "border": "hairline", "color": "text" },
+    "chip": { "height": 30, "radius": "pill", "padding_x": 12, "font": "micro", "background": "surface_raised", "border": "hairline" },
+    "input": { "height": 48, "radius": "md", "background": "surface", "border": "hairline", "padding_x": 16, "focus": "focus" },
+    "select": { "height": 48, "radius": "md", "appearance": "none", "chevron": "inline svg" },
+    "card": { "radius": "md", "background": "surface", "border": "hairline", "padding": 16 },
+    "row": { "radius": "md", "background": "surface", "border": "hairline", "padding": "14px 16px", "gap": 12 },
+    "badge_official": { "background": "accent_soft", "color": "accent", "radius": "pill", "font": "micro", "padding": "4px 10px" },
+    "badge_directory": { "background": "warn_soft", "color": "warn", "radius": "pill", "font": "micro", "padding": "4px 10px" },
+    "note": { "background": "surface_raised", "border": "hairline", "radius": "md", "padding": "12px 14px", "font": "small", "color": "text_muted" },
+    "divider": "1px solid rgba(255,255,255,0.06)"
+  },
+  "motion": { "fast": "140ms", "base": "220ms", "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)", "entrance": "translateY(6px) + opacity, 260ms, staggered 40ms", "reduced_motion": "disable transforms" },
+  "rules": [
+    "One accent colour only; everything else is neutral.",
+    "No gradients on content surfaces; one soft radial glow behind the hero.",
+    "Numbers (count, distance) are the largest elements after the headline.",
+    "Maximum two font weights per screen region.",
+    "Borders instead of shadows on dark surfaces.",
+    "No decorative icons beyond a single phone and a single map glyph.",
+    "Copy: short sentences, no exclamation marks, no filler."
+  ]
+}

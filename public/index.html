@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مناوب — صيدليات الليل في محافظتك</title>
+<meta name="description" content="مناوب بيجمع صيدليات المناوبة والليل في محافظة واحدة: الاسم، العنوان، الرقم، والمسافة.">
+<meta name="theme-color" content="#070a09">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css?v=3">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M10 1.6a8.4 8.4 0 1 0 8.4 8.4A6.2 6.2 0 0 1 10 1.6Z" fill="#35d08a"/>
+      </svg>
+      مناوب
+    </a>
+    <a class="plain" href="/app">افتح الأداة</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>دوا بالليل؟</h1>
+      <p class="lead">صيدليات الليل في محافظتك في مكان واحد. الاسم، العنوان، الرقم، والمسافة. من غير لف على صيدليات مقفولة.</p>
+      <div class="actions">
+        <a class="btn" href="/app">دوّر على صيدلية</a>
+        <a class="btn ghost" href="#coverage">مصادر البيانات</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n" data-stat="govs">—</div><div class="k">محافظات مغطاة</div></div>
+        <div class="stat"><div class="n" data-stat="pharmacies">—</div><div class="k">صيدلية مسجلة</div></div>
+        <div class="stat"><div class="n" data-stat="updated">—</div><div class="k">آخر تحديث</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>المشكلة</h2>
+      <p>كل محافظة بتنشر جدول المناوبة بطريقتها: صورة على فيسبوك، ملف PDF، أو صفحة صعبة الوصول. اللي محتاج دوا الساعة ٢ بالليل بيلف على صيدليات مقفولة، وكل مكالمة بتاخد وقت.</p>
+      <p>ومفيش مكان واحد بيجمع الجداول دي، ويخليك تشوف الأقرب ليك.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>إزاي بيشتغل</h2>
+      <div class="steps">
+        <div class="step"><span class="idx">١</span><div><div class="t">اختار محافظتك</div><div class="d">أو سيبنا نستخدم موقعك نحسب الأقرب.</div></div></div>
+        <div class="step"><span class="idx">٢</span><div><div class="t">شوف اللي مناوب</div><div class="d">الاسم، العنوان، الرقم، والمسافة.</div></div></div>
+        <div class="step"><span class="idx">٣</span><div><div class="t">اتصل أو افتح الخريطة</div><div class="d">زرار واحد لكل حاجة.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="coverage">
+    <div class="wrap">
+      <h2>التغطية</h2>
+      <p>التغطية لسه جزئية. بنعرض بس اللي متأكدين منه، ومع كل محافظة مصدرها وتاريخ آخر تحديث.</p>
+      <div class="gov-list" id="govList">
+        <div class="gov-row"><div><div class="name">الشرقية</div><div class="meta">قائمة الصيدليات الليلية الرسمية</div></div><span class="badge official">رسمي</span></div>
+        <div class="gov-row"><div><div class="name">القاهرة والجيزة</div><div class="meta">دليل أرقام وعناوين — مش مناوبة مؤكدة</div></div><span class="badge directory">دليل</span></div>
+      </div>
+      <p style="margin-top:16px;font-size:13px;color:var(--text-faint)">المناوبات اليومية بتتغير، والقوائم الرسمية بتتنشر على صفحات مديريات الشؤون الصحية. لو محافظتك مش موجودة، دي أسرع طريقة: اتصل بالمديرية واسأل عن مناوبات الليلة.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>البيانات: <a href="http://www.sharkia.gov.eg/services/Health_services/pharmacy.aspx" target="_blank" rel="noopener">بوابة محافظة الشرقية</a> — قائمة الصيدليات الليلية، و<a href="https://huggingface.co/spaces/mohamedahenedy/cairo-pharmacies" target="_blank" rel="noopener">دليل صيدليات عام</a> للقاهرة والجيزة.</div>
+    <div style="margin-top:8px">أرقام الدليل العام مش مضمونة — اتصل قبل ما تنزل. المشروع مفتوح المصدر على <a href="https://github.com/mohamedshokr1/manaweb" target="_blank" rel="noopener">GitHub</a>.</div>
+  </div>
+</footer>
+
+<script>
+  fetch('/api/govs').then(r => r.json()).then(d => {
+    const g = d.governorates || [];
+    const total = g.reduce((s, x) => s + x.count, 0);
+    const set = (k, v) => { const el = document.querySelector('[data-stat="' + k + '"]'); if (el) el.textContent = v; };
+    set('govs', g.length.toLocaleString('en-US'));
+    set('pharmacies', total.toLocaleString('en-US'));
+    if (d.generated_at) {
+      const dt = new Date(d.generated_at + 'T00:00:00');
+      set('updated', dt.toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long' }));
+    }
+  }).catch(() => {});
+</script>
+</body>
+</html>
