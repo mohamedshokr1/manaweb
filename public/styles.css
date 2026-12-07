@@ -293,7 +293,7 @@ input[type="search"]::placeholder { color: var(--text-faint); }
 .row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "name dist" "meta meta" "acts acts";
+  grid-template-areas: "name dist" "meta meta" "phone phone" "acts acts";
   gap: 6px 12px;
   padding: 14px 16px;
   background: var(--surface);
@@ -316,6 +316,24 @@ input[type="search"]::placeholder { color: var(--text-faint); }
   -webkit-box-orient: vertical;
 }
 .row .meta .tel { color: var(--text-muted); unicode-bidi: embed; }
+.row .phone {
+  grid-area: phone;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.row .phone .num { unicode-bidi: embed; letter-spacing: 0.01em; }
+.row .unverified {
+  font-size: 11px;
+  color: var(--warn);
+  background: var(--warn-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
 .row .meta .sep { opacity: 0.45; padding: 0 3px; }
 .row .dist {
   grid-area: dist;
@@ -375,7 +393,7 @@ input[type="search"]::placeholder { color: var(--text-faint); }
 @media (min-width: 760px) {
   .hero { padding: 96px 0 72px; }
   .steps { grid-template-columns: repeat(3, 1fr); }
-  .row { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "name dist acts" "meta dist acts"; align-items: center; }
+  .row { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "name dist acts" "meta meta acts" "phone phone acts"; align-items: center; }
   .row .acts { margin-top: 0; }
 }
 

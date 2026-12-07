@@ -73,16 +73,21 @@
       if (it.area) bits.push(it.area);
       if (it.address) bits.push(it.address);
       meta.textContent = bits.join(" · ");
+
+      var phoneEl = document.createElement("div");
+      phoneEl.className = "phone";
       if (it.phone) {
-        var sep = document.createElement("span");
-        sep.className = "sep";
-        sep.textContent = " · ";
-        meta.appendChild(sep);
         var ph = document.createElement("span");
-        ph.className = "tel";
+        ph.className = "num";
         ph.setAttribute("dir", "ltr");
         ph.textContent = it.phone;
-        meta.appendChild(ph);
+        phoneEl.appendChild(ph);
+        if (it.phone_unverified) {
+          var un = document.createElement("span");
+          un.className = "unverified";
+          un.textContent = "رقم غير مؤكد";
+          phoneEl.appendChild(un);
+        }
       }
       main.appendChild(nm);
 
@@ -96,7 +101,7 @@
 
       var acts = document.createElement("div");
       acts.className = "acts";
-      if (it.phone) {
+      if (it.phone && !it.phone_unverified) {
         var call = document.createElement("a");
         call.className = "act primary";
         call.href = telHref(it.phone);
@@ -113,6 +118,7 @@
 
       li.appendChild(main);
       li.appendChild(meta);
+      li.appendChild(phoneEl);
       li.appendChild(dist);
       li.appendChild(acts);
       frag.appendChild(li);

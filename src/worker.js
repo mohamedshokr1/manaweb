@@ -114,10 +114,18 @@ function govMeta(g) {
   };
 }
 
-function dutyItems(gov, live) {
-  const base = STORE[gov.id] || [];
-  if (!live || gov.id !== "sharkia") return base;
+function isValidPhone(p) {
+  const d = String(p || "").replace(/\D/g, "");
+  return /^01[0125]\d{8}$/.test(d) || /^0[2-9]\d{7,8}$/.test(d);
+}
 
+function dutyItems(gov, live) {
+  const items = live && gov.id === "sharkia" ? liveItems(gov, live) : (STORE[gov.id] || []);
+  return items.map((it) => (it.phone && !isValidPhone(it.phone) ? { ...it, phone_unverified: true } : it));
+}
+
+function liveItems(gov, live) {
+  const base = STORE[gov.id] || [];
   const byName = new Map();
   for (const it of base) {
     byName.set(norm(it.name.replace(/^صيدلية\s+/, "")), it);

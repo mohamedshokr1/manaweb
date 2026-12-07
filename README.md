@@ -27,7 +27,7 @@ Coverage is partial, and the app says so on every screen.
 | Governorate | Entries | Kind | Source |
 | --- | --- | --- | --- |
 | الشرقية (Sharqia) | 9 | Official night-pharmacy list, fetched live and cached for 30 minutes | [sharkia.gov.eg](http://www.sharkia.gov.eg/services/Health_services/pharmacy.aspx) |
-| القاهرة والجيزة (Cairo & Giza) | 3,040 | Public pharmacy directory, **not** a duty list | [public snapshot](https://huggingface.co/spaces/mohamedahenedy/cairo-pharmacies) |
+| القاهرة والجيزة (Cairo & Giza) | 3,002 | Public pharmacy directory, **not** a duty list | [public snapshot](https://huggingface.co/spaces/mohamedahenedy/cairo-pharmacies) |
 
 Nothing here is invented. If a governorate has no verified list, it is not in the app, and the landing page says how to get the official answer instead. The Cairo/Giza entries are labeled as a directory, not as duty pharmacies, and the interface tells the user to call before going.
 
@@ -93,7 +93,7 @@ MIT.
 | المحافظة | العدد | النوع | المصدر |
 | --- | --- | --- | --- |
 | الشرقية | ٩ | قائمة الصيدليات الليلية الرسمية، بتتقرأ من المصدر مباشرة وبتتخزن نص ساعة | [sharkia.gov.eg](http://www.sharkia.gov.eg/services/Health_services/pharmacy.aspx) |
-| القاهرة والجيزة | ٣٠٤٠ | دليل صيدليات عام، **مش** قائمة مناوبة | [لقطة عامة](https://huggingface.co/spaces/mohamedahenedy/cairo-pharmacies) |
+| القاهرة والجيزة | ٣٠٠٢ | دليل صيدليات عام، **مش** قائمة مناوبة | [لقطة عامة](https://huggingface.co/spaces/mohamedahenedy/cairo-pharmacies) |
 
 مفيش أي بيانات مخترعة. المحافظة اللي ملهاش قائمة متأكدين منها مش موجودة في التطبيق، والصفحة الرئيسية بتقول إزاي تجيب الإجابة الرسمية. وبيانات القاهرة والجيزة متسمّاة دليل مش مناوبة، والواجهة بتنصح بالاتصال قبل النزول.
 

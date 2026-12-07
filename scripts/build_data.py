@@ -21,12 +21,17 @@ SHARKIA = [
 ]
 
 def norm_phone(p):
+    """Return (local_number, is_valid). Egyptian mobile: 01x + 8 digits. Landline: 0 + area code + 7-8 digits."""
     d = re.sub(r"\D", "", p or "")
     if d.startswith("0020"):
         d = d[2:]
-    if len(d) == 12 and d.startswith("20"):
-        return "0" + d[2:]
-    return d
+    if d.startswith("20") and len(d) in (11, 12):
+        d = "0" + d[2:]
+    if re.fullmatch(r"01[0125]\d{8}", d):
+        return d, True
+    if re.fullmatch(r"0[2-9]\d{7,8}", d):
+        return d, True
+    return d, False
 
 def clean_name(n):
     n = re.sub(r"[\ue000-\uf8ff\u200b-\u200f]", "", n or "")
@@ -72,16 +77,20 @@ def arabic_share(s):
 
 sharkia = []
 for i, (name, area, addr, phone, lat, lng, geo) in enumerate(SHARKIA, 1):
-    sharkia.append({
+    local, ok = norm_phone(phone)
+    item = {
         "id": f"sh-{i:02d}",
         "name": f"صيدلية {name}",
         "area": area,
         "address": addr,
-        "phone": norm_phone(phone),
+        "phone": local,
         "lat": lat,
         "lng": lng,
         "geo": geo,
-    })
+    }
+    if not ok:
+        item["phone_unverified"] = True
+    sharkia.append(item)
 
 # --- Greater Cairo: public snapshot of maps listings (MIT-licensed Space data)
 SRC = Path("/tmp/mw/hf.csv")
@@ -89,9 +98,9 @@ cairo = []
 if SRC.exists():
     seen = set()
     for row in csv.DictReader(open(SRC, encoding="utf-8-sig")):
-        phone = norm_phone(row.get("phone"))
+        phone, phone_ok = norm_phone(row.get("phone"))
         lat, lon = row.get("lat"), row.get("lon")
-        if not phone or len(phone) < 8 or not lat or not lon:
+        if not phone_ok or not lat or not lon:
             continue
         name = tidy_pharmacy_name(row.get("name_ar") or row.get("name") or "")
         if not name or "veterinar" in name.lower() or "بيطر" in name:
