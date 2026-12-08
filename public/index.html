@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مناوب — صيدليات الليل في محافظتك</title>
 <meta name="description" content="مناوب بيجمع صيدليات المناوبة والليل في محافظة واحدة: الاسم، العنوان، الرقم، والمسافة.">
-<meta name="theme-color" content="#070a09">
+<meta name="theme-color" content="#08090a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles.css?v=4">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="/">
-      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-        <path d="M10 1.6a8.4 8.4 0 1 0 8.4 8.4A6.2 6.2 0 0 1 10 1.6Z" fill="#35d08a"/>
-      </svg>
-      مناوب
-    </a>
+    <a class="brand" href="/">مناوب</a>
     <a class="plain" href="/app">افتح الأداة</a>
   </div>
 </header>
@@ -25,6 +25,7 @@
 <main>
   <section class="hero">
     <div class="wrap">
+      <p class="folio">٠١</p>
       <h1>دوا بالليل؟</h1>
       <p class="lead">صيدليات الليل في محافظتك في مكان واحد: الاسم، العنوان، الرقم، والمسافة. ومع كل صيدلية مصدرها وتاريخه.</p>
       <div class="actions">
@@ -67,7 +68,7 @@
         <div class="gov-row"><div><div class="name">الشرقية</div><div class="meta">قائمة رسمية للصيدليات الليلية — مش مجدولة بتاريخ</div></div><span class="badge official">رسمي</span></div>
         <div class="gov-row"><div><div class="name">القاهرة والجيزة</div><div class="meta">دليل أرقام وعناوين — مش مناوبة مؤكدة</div></div><span class="badge directory">دليل</span></div>
       </div>
-      <p style="margin-top:16px;font-size:13px;color:var(--text-faint)">المناوبات اليومية بتتغير، والقوائم الرسمية بتتنشر على صفحات مديريات الشؤون الصحية. لو محافظتك مش موجودة، دي أسرع طريقة: اتصل بالمديرية واسأل عن مناوبات الليلة.</p>
+      <p style="margin-top:16px;font-size:13px;color:var(--dim)">المناوبات اليومية بتتغير، والقوائم الرسمية بتتنشر على صفحات مديريات الشؤون الصحية. لو محافظتك مش موجودة، دي أسرع طريقة: اتصل بالمديرية واسأل عن مناوبات الليلة.</p>
     </div>
   </section>
 </main>
@@ -75,22 +76,15 @@
 <footer class="site">
   <div class="wrap">
     <div>البيانات: <a href="http://www.sharkia.gov.eg/services/Health_services/pharmacy.aspx" target="_blank" rel="noopener">بوابة محافظة الشرقية</a> — قائمة الصيدليات الليلية، و<a href="https://huggingface.co/spaces/mohamedahenedy/cairo-pharmacies" target="_blank" rel="noopener">دليل صيدليات عام</a> للقاهرة والجيزة.</div>
-    <div style="margin-top:8px">أرقام الدليل العام مش مضمونة — اتصل قبل ما تنزل. المشروع مفتوح المصدر على <a href="https://github.com/mohamedshokr1/manaweb" target="_blank" rel="noopener">GitHub</a>.</div>
+    <div>أرقام الدليل العام مش مضمونة — اتصل قبل ما تنزل.</div>
+    <div class="foot-row">
+      <span class="foot-name">مناوب</span>
+      <a class="gh" href="https://github.com/mohamedshokr1" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><use href="#i-gh"/></svg></a>
+    </div>
+    <div class="copy" dir="ltr">© 2026 Mohamed Shokr. All rights reserved.</div>
   </div>
 </footer>
 
-<script>
-  fetch('/api/govs').then(r => r.json()).then(d => {
-    const g = d.governorates || [];
-    const total = g.reduce((s, x) => s + x.count, 0);
-    const set = (k, v) => { const el = document.querySelector('[data-stat="' + k + '"]'); if (el) el.textContent = v; };
-    set('govs', g.length.toLocaleString('en-US'));
-    set('pharmacies', total.toLocaleString('en-US'));
-    if (d.generated_at) {
-      const dt = new Date(d.generated_at + 'T00:00:00');
-      set('updated', dt.toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long' }));
-    }
-  }).catch(() => {});
-</script>
+<script src="/js/school.js" defer></script>
 </body>
 </html>

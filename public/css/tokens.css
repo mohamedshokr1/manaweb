@@ -1,0 +1,32 @@
+/* المدرسة — المتغيرات. الألوان مقفولة: متغيرهاش، هتكسر الشخصية. */
+:root{
+  /* لون */
+  --bg:#08090a;
+  --text:#f7f8f8;
+  --muted:#8a8f98;
+  --dim:#5b6068;
+  --line:rgba(255,255,255,.075);
+  --line-strong:rgba(255,255,255,.13);
+  --glass:rgba(255,255,255,.035);
+  --glass-2:rgba(255,255,255,.055);
+  --accent:#8b95ff;
+  --accent-soft:rgba(139,149,255,.14);
+  --live:#4ade80;
+  --warn:#f0c884;
+
+  /* خطوط */
+  --font:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+  --font-brand:'Noto Kufi Arabic','IBM Plex Sans Arabic',sans-serif;
+
+  /* إيقاع مسافات: بيتوسّع مع المستوى، مش متساوي */
+  --s1:4px; --s2:6px; --s3:10px; --s4:16px; --s5:24px; --s6:38px; --s7:60px;
+
+  /* أنصاف أقطار */
+  --r-sm:9px; --r-md:12px; --r-lg:18px; --r-xl:22px;
+
+  /* حركة */
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --ease-out:cubic-bezier(.4,0,.2,1);
+  --t-fast:150ms; --t-base:220ms; --t-enter:560ms;
+}

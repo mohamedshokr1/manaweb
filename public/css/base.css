@@ -1,0 +1,27 @@
+/* المدرسة — الأساس: الخلفية، الخط، الشبكة، الحركة */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background-color:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  font-weight:400;
+  background-image:
+    radial-gradient(880px 420px at 76% -10%, rgba(139,149,255,.17), transparent 64%),
+    radial-gradient(720px 380px at 8% 2%, rgba(80,200,190,.07), transparent 62%);
+  background-repeat:no-repeat;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4,p,figure{margin:0}
+a{color:inherit}
+.wrap{width:min(1080px,calc(100% - 56px));margin:0 auto}
+/* أرقام لاتينية جوه سطر عربي: اعزلها بـ dir="ltr" أو <bdi> */
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+}
+@media (max-width:760px){
+  .wrap{width:calc(100% - 32px)}
+}

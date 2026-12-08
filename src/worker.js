@@ -1,5 +1,6 @@
 import { DATA } from "./data.js";
 import { ASSETS } from "./assets.js";
+import { FONTS } from "./fonts.js";
 
 const GOVS = DATA.governorates;
 const STORE = DATA.pharmacies || {};
@@ -228,6 +229,17 @@ export default {
   async fetch(request) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (path.startsWith("/f/")) {
+      const b64 = FONTS[path.slice(3)];
+      if (b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new Response(bytes, {
+          headers: { "content-type": "font/woff2", "cache-control": "public, max-age=31536000, immutable" },
+        });
+      }
+    }
 
     if (path === "/api/health") {
       const total = GOVS.reduce((s, g) => s + g.count, 0);
