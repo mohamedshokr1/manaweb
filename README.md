@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://manaweb.fkdc60.workers.dev/"><img src="docs/desktop.png" alt="Manaweb on desktop" width="640"></a>
+  <a href="https://manaweb.fkdc60.workers.dev/"><img src="docs/desktop.jpg" alt="Manaweb on desktop" width="640"></a>
   &nbsp;&nbsp;
   <a href="https://manaweb.fkdc60.workers.dev/"><img src="docs/mobile.png" alt="Manaweb on mobile" width="188"></a>
 </p>
