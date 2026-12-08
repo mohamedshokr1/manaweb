@@ -104,13 +104,24 @@ async function liveSharkia() {
 // A governorate only has a real roster when it publishes a duty table with a
 // date and a place. An undated night-pharmacy list or a general directory is
 // not a roster: it never proves a pharmacy is on duty tonight.
+// Egypt runs on Africa/Cairo, and a UTC date is still yesterday for the first
+// two hours of every Cairo day, which marked tonight's roster as out of date.
+function cairoToday() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Cairo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+}
+
 function rosterInfo(g) {
   if (g.roster === "dated" && g.roster_date) {
-    const today = new Date().toISOString().slice(0, 10);
-    return { roster: "dated", tonight: String(g.roster_date).slice(0, 10) === today };
+    const date = String(g.roster_date).slice(0, 10);
+    return { roster: "dated", date, tonight: date === cairoToday() };
   }
-  if (g.kind === "duty") return { roster: "undated", tonight: false };
-  return { roster: "none", tonight: false };
+  if (g.kind === "duty") return { roster: "undated", date: null, tonight: false };
+  return { roster: "none", date: null, tonight: false };
 }
 
 function govMeta(g) {
@@ -125,6 +136,7 @@ function govMeta(g) {
     checked_at: g.checked_at,
     note: g.note,
     roster: r.roster,
+    roster_date: r.date,
     tonight: r.tonight,
     coverage: "partial",
   };
